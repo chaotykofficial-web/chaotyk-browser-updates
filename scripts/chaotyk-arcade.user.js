@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Chaotyk Arcade
 // @namespace    https://tampermonkey.net/
-// @version      3.14.2
+// @version      3.14.3
 // @updateURL     https://raw.githubusercontent.com/chaotykofficial-web/chaotyk-browser-updates/main/scripts/chaotyk-arcade.user.js
 // @downloadURL   https://raw.githubusercontent.com/chaotykofficial-web/chaotyk-browser-updates/main/scripts/chaotyk-arcade.user.js
 // @description  Shift+G+A off the clock
@@ -126,16 +126,16 @@
     const touchLauncher=document.createElement('button');
     touchLauncher.id='chaotyk-arcade-touch-launcher';touchLauncher.type='button';
     touchLauncher.title='Open Chaotyk Arcade (Shift+G+A)';touchLauncher.setAttribute('aria-label','Open Chaotyk Arcade');
-    touchLauncher.style.cssText='all:initial!important;position:fixed!important;left:6px!important;bottom:6px!important;z-index:2147483646!important;width:40px!important;height:40px!important;min-width:0!important;min-height:0!important;padding:4px!important;box-sizing:border-box!important;background:transparent!important;border:0!important;border-radius:50%!important;box-shadow:none!important;cursor:pointer!important;opacity:.4!important;touch-action:manipulation!important;line-height:0!important';
+    touchLauncher.style.cssText='all:initial!important;position:fixed!important;left:6px!important;bottom:6px!important;z-index:2147483646!important;width:40px!important;height:40px!important;min-width:0!important;min-height:0!important;padding:4px!important;box-sizing:border-box!important;background:transparent!important;border:0!important;border-radius:50%!important;box-shadow:none!important;cursor:pointer!important;opacity:.75!important;touch-action:manipulation!important;line-height:0!important';
     const launcherImage=document.createElement('img');launcherImage.src=ARCADE_LOGO;launcherImage.alt='';launcherImage.draggable=false;
     launcherImage.style.cssText='display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important';touchLauncher.appendChild(launcherImage);
     const launcherOpacity=value=>touchLauncher.style.setProperty('opacity',value,'important');
-    touchLauncher.addEventListener('pointerenter',()=>launcherOpacity('.9'));touchLauncher.addEventListener('pointerleave',()=>launcherOpacity('.4'));
-    touchLauncher.addEventListener('focus',()=>launcherOpacity('.9'));touchLauncher.addEventListener('blur',()=>launcherOpacity('.4'));
+    touchLauncher.addEventListener('pointerenter',()=>launcherOpacity('.9'));touchLauncher.addEventListener('pointerleave',()=>launcherOpacity('.75'));
+    touchLauncher.addEventListener('focus',()=>launcherOpacity('.9'));touchLauncher.addEventListener('blur',()=>launcherOpacity('.75'));
     const coarsePointer=matchMedia('(any-pointer: coarse)');
     const syncTouchLauncher=()=>{const show=Number(navigator.maxTouchPoints||navigator.msMaxTouchPoints||0)>0&&coarsePointer.matches;touchLauncher.hidden=!show;touchLauncher.style.setProperty('display',show?'inline-flex':'none','important');};
     syncTouchLauncher();coarsePointer.addEventListener?.('change',syncTouchLauncher);window.addEventListener('pageshow',syncTouchLauncher);
-    touchLauncher.onclick=()=>{if(!host)openArcade();else if(currentGame)showMenu();else closeArcade();touchLauncher.blur();launcherOpacity('.4');};
+    touchLauncher.onclick=()=>{if(!host)openArcade();else if(currentGame)showMenu();else closeArcade();touchLauncher.blur();launcherOpacity('.75');};
     document.documentElement.appendChild(touchLauncher);
 
     function openArcade() {

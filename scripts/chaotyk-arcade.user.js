@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Chaotyk Arcade
 // @namespace    https://tampermonkey.net/
-// @version      3.14.1
+// @version      3.14.2
 // @updateURL     https://raw.githubusercontent.com/chaotykofficial-web/chaotyk-browser-updates/main/scripts/chaotyk-arcade.user.js
 // @downloadURL   https://raw.githubusercontent.com/chaotykofficial-web/chaotyk-browser-updates/main/scripts/chaotyk-arcade.user.js
 // @description  Shift+G+A off the clock
@@ -249,30 +249,26 @@
         const arcade = root.getElementById('arcade'), header = root.querySelector('header'), handle = root.getElementById('resize-handle');
         const saved = GM_getValue(WINDOW_LAYOUT_KEY, null);
         const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
-        let baseWidth, baseHeight, maxScale;
-        const measureBase = () => {
-            baseWidth = baseHeight = Math.min(560, window.innerWidth - 8, window.innerHeight - 8);
-            maxScale = Math.max(1, (Math.min(window.innerWidth, window.innerHeight) - 8) / baseWidth);
-        };
-        measureBase();
-        let scale = clamp(Number(saved?.scale) || 1, 1, maxScale);
-        const width = baseWidth * scale, height = baseHeight * scale;
-        const left = clamp(Number(saved?.left) || (window.innerWidth - width) / 2, 4, window.innerWidth - width - 4);
-        const top = clamp(Number(saved?.top) || (window.innerHeight - height) / 2, 4, window.innerHeight - height - 4);
-        Object.assign(arcade.style, { width: `${width}px`, height: `${height}px`, left: `${left}px`, top: `${top}px`, transform: 'none' });
+        const limits = () => ({ maxW: Math.max(1, innerWidth - 8), maxH: Math.max(1, innerHeight - 8), minW: Math.min(280, innerWidth - 8), minH: Math.min(240, innerHeight - 8) });
+        let { maxW, maxH, minW, minH } = limits();
+        const oldSize = Math.min(560, maxW, maxH) * (Number(saved?.scale) || 1);
+        let width = clamp(Number(saved?.width) || oldSize, minW, maxW);
+        let height = clamp(Number(saved?.height) || oldSize, minH, maxH);
+        const left = clamp(Number.isFinite(saved?.left) ? saved.left : (innerWidth - width) / 2, 4, innerWidth - width - 4);
+        const top = clamp(Number.isFinite(saved?.top) ? saved.top : (innerHeight - height) / 2, 4, innerHeight - height - 4);
+        Object.assign(arcade.style, { width: `${width}px`, height: `${height}px`, left: `${left}px`, top: `${top}px`, transform: 'none', minWidth: '0', minHeight: '0', maxWidth: 'none', maxHeight: 'none', aspectRatio: 'auto' });
 
         let drag = null, resizing = null, saveTimer = null;
         const constrain = () => {
+            ({ maxW, maxH, minW, minH } = limits());
             const rect = arcade.getBoundingClientRect();
-            scale = clamp(scale, 1, maxScale);
-            const w = baseWidth * scale, h = baseHeight * scale;
-            const x = clamp(rect.left, 4, window.innerWidth - w - 4), y = clamp(rect.top, 4, window.innerHeight - h - 4);
-            Object.assign(arcade.style, { width: `${w}px`, height: `${h}px`, left: `${x}px`, top: `${y}px`, transform: 'none' });
-            if (!currentGame) { const content = root.getElementById('content'); content.scrollLeft = 0; content.scrollTop = 0; }
+            width = clamp(width, minW, maxW); height = clamp(height, minH, maxH);
+            const x = clamp(rect.left, 4, innerWidth - width - 4), y = clamp(rect.top, 4, innerHeight - height - 4);
+            Object.assign(arcade.style, { width: `${width}px`, height: `${height}px`, left: `${x}px`, top: `${y}px`, transform: 'none' });
         };
         const save = () => {
             clearTimeout(saveTimer);
-            saveTimer = setTimeout(() => { const r = arcade.getBoundingClientRect(); GM_setValue(WINDOW_LAYOUT_KEY, { scale, left: r.left, top: r.top }); }, 120);
+            saveTimer = setTimeout(() => { const r = arcade.getBoundingClientRect(); GM_setValue(WINDOW_LAYOUT_KEY, { width: r.width, height: r.height, left: r.left, top: r.top }); }, 120);
         };
         const pointerDown = event => {
             if (event.button !== 0 || event.target.closest('button')) return;
@@ -288,14 +284,14 @@
                 const y = clamp(drag.top + event.clientY - drag.y, 4, window.innerHeight - rect.height - 4);
                 arcade.style.left = `${x}px`; arcade.style.top = `${y}px`;
             } else if (resizing) {
-                const dx = (event.clientX - resizing.x) / baseWidth, dy = (event.clientY - resizing.y) / baseHeight;
-                scale = clamp(resizing.scale + (Math.abs(dx) >= Math.abs(dy) ? dx : dy), 1, maxScale);
+                width = clamp(resizing.width + event.clientX - resizing.x, minW, innerWidth - resizing.left - 4);
+                height = clamp(resizing.height + event.clientY - resizing.y, minH, innerHeight - resizing.top - 4);
                 constrain();
             }
         };
-        const resizeDown = event => { if (event.button !== 0) return; resizing = { x: event.clientX, y: event.clientY, scale }; handle.setPointerCapture?.(event.pointerId); event.preventDefault(); event.stopPropagation(); };
+        const resizeDown = event => { if (event.button !== 0) return; const rect = arcade.getBoundingClientRect(); resizing = { x: event.clientX, y: event.clientY, width: rect.width, height: rect.height, left: rect.left, top: rect.top }; handle.setPointerCapture?.(event.pointerId); event.preventDefault(); event.stopPropagation(); };
         const pointerUp = () => { if (drag || resizing) { drag = resizing = null; save(); } };
-        const viewportResized = () => { measureBase(); constrain(); save(); };
+        const viewportResized = () => { constrain(); save(); };
         header.addEventListener('pointerdown', pointerDown);
         handle.addEventListener('pointerdown', resizeDown);
         window.addEventListener('pointermove', pointerMove, true);

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Chaotyk Browser App Updates
 // @namespace    https://chaotyk.local/browser-updates
-// @version      3.2.0
+// @version      3.2.1
 // @updateURL     https://chaotykofficial-web.github.io/chaotyk-browser-updates/app-update.txt
 // @downloadURL   https://chaotykofficial-web.github.io/chaotyk-browser-updates/app-update.txt
 // @description  Release information read by the native Chaotyk Browser updater
@@ -9,9 +9,9 @@
 // @grant        none
 // ==/UserScript==
 
-// Current version: 3.2.0
-// Update link: https://raw.githubusercontent.com/chaotykofficial-web/chaotyk-browser-updates/main/browser/Chaotyk-Browser-3.2.0.apk
-// Release notes: Bundled 18-game Arcade 3.14.0, GitHub script updates, and automatic script checks every 15 minutes while open. Existing script settings and score storage retained.
+// Current version: 3.2.1
+// Update link: https://raw.githubusercontent.com/chaotykofficial-web/chaotyk-browser-updates/main/browser/Chaotyk-Browser-3.2.1.apk
+// Release notes: Includes Boom Lite 4.1 with a tap button, positive-answer autofill and WNY4 dropdown selection. Existing scripts and settings preserved.
 
 // The APK reads the three lines above as data; it does not execute this file.
 void 0;

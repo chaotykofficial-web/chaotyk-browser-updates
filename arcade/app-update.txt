@@ -1,3 +1,3 @@
-// Current version: 1.3.0
-// Update link: https://raw.githubusercontent.com/chaotykofficial-web/chaotyk-browser-updates/main/arcade/Chaotyk-Arcade-1.3.0.apk
-// Release notes: Arcade 3.16.0 adds Rhythm Route with three offline songs, three difficulties, two patterns and 18 local leaderboard entries.
+// Current version: 1.3.1
+// Update link: https://raw.githubusercontent.com/chaotykofficial-web/chaotyk-browser-updates/main/arcade/Chaotyk-Arcade-1.3.1.apk
+// Release notes: Rhythm Route now uses tap buttons for Original, Relaxed, 3D and Flat to prevent unwanted pauses.

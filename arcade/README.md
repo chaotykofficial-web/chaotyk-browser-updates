@@ -1,10 +1,10 @@
-# Chaotyk Arcade — Android 1.1.3
+# Chaotyk Arcade — Android 1.3.0
 
-Standalone offline Android app containing the Chaotyk Arcade 3.12.0 collection: all 18 games, including Chain Panic and Layup Launch. Requires Android 8.0 or later and an up-to-date Android System WebView. No browser extension, website login, or network connection is needed to play.
+Standalone offline Android app containing the Chaotyk Arcade 3.16.0 collection: all 20 games, including Nightwatch and Rhythm Route. Requires Android 8.0 or later and an up-to-date Android System WebView. No browser extension, website login, or network connection is needed to play.
 
 ## Install
 
-Download Chaotyk-Arcade-1.1.3.apk to the Android device, open it, and allow installation from the downloading app if Android asks. Open Chaotyk Arcade. Keep Chaotyk Browser installed if desired: these are separate applications.
+Download Chaotyk-Arcade-1.3.0.apk to the Android device, open it, and allow installation from the downloading app if Android asks. Open Chaotyk Arcade. Keep Chaotyk Browser installed if desired: these are separate applications.
 
 The ⋮ button opens App updates and About. Android Back returns to the Arcade menu, then asks before exiting. Backgrounding the app or opening a native dialog pauses play; tap Resume playing when returning. Scores and settings persist locally. Leaderboard export/import uses Android's document picker. Uninstalling or clearing app data removes local scores/settings.
 
@@ -16,9 +16,15 @@ Use JDK 17 or newer and Android SDK platform 35 / build-tools 35.0.0. Set ANDROI
 
 For a release, update MainActivity.VERSION, build.sh version name/code, shell subtitle, and the release feed. Build, verify, test, then publish the new versioned APK and update app-update.txt. Do not change the Browser release feed at repository root.
 
-## Validation
+## 1.3.0
 
-APK compiled and verified with Android build tools. Browser tests cover all 18 launches, touch control buttons, flag mode, menus/cleanup, Chaotyk setup, saved data, escaped imported labels, export handoff, pause/resume overlay, portrait/landscape, and offline resource loading. Native updater tests cover version/package/certificate checks, redirects, invalid files, truncation, and cancellation. A physical Android install, document pickers, sound, background behavior, and an actual update-install cycle still require device testing.
+Rhythm Route includes Head Lights, Swipe to Finish and Sideways for offline play. Each song has three difficulties and Original and Relaxed patterns, for 18 local leaderboard slots. Package appearance does not affect scoring.
+
+The APK signature was verified against 1.2.0. Chromium tests of the packaged assets covered all three songs, keyboard hits, pause and resume, and saving results. A physical Android device test is pending.
+
+## 1.2.0
+
+Added Nightwatch to the arcade.
 
 ## 1.1.3
 GigaGems now uses six distinct colorful icons: diamond, flame, clover, star, cherries and grapes. Larger shaded pieces and separate power markers improve phone readability. Game rules unchanged.

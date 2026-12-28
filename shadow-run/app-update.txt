@@ -1,0 +1,3 @@
+// Current version: 0.1.1
+// Update link: https://raw.githubusercontent.com/chaotykofficial-web/chaotyk-browser-updates/main/shadow-run/Chaotyk-Shadow-Run-0.1.1.apk
+// Release notes: Sensor testing now finishes after 60 seconds. Copy or reopen your last results. Screenshot overlays no longer dismiss diagnostics. Added signed in-app updates.

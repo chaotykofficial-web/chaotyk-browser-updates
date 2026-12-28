@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Chaotyk Arcade
 // @namespace    https://tampermonkey.net/
-// @version      3.16.1
+// @version      3.16.2
 // @updateURL     https://raw.githubusercontent.com/chaotykofficial-web/chaotyk-browser-updates/main/scripts/chaotyk-arcade.user.js
 // @downloadURL   https://raw.githubusercontent.com/chaotykofficial-web/chaotyk-browser-updates/main/scripts/chaotyk-arcade.user.js
 // @description  Shift+G+A off the clock
@@ -249,7 +249,7 @@
  @media(max-width:520px){#menu .featured.rhythm{background-position:center,72% center}}
  </style>
 <div id="backdrop"><section id="arcade" role="dialog" aria-modal="true" aria-label="Chaotyk Arcade">
-  <header><div><h1>Chaotyk Arcade</h1><div id="sub">v3.16.1 · Shift + G + A • Escape: menu, then exit</div></div><div class="top-actions"><button id="leaderboard-button" class="top-button">Leaderboard</button><button id="menu-button" class="top-button">Menu</button><button id="close-button" class="top-button">×</button></div></header>
+  <header><div><h1>Chaotyk Arcade</h1><div id="sub">v3.16.2 · Shift + G + A • Escape: menu, then exit</div></div><div class="top-actions"><button id="leaderboard-button" class="top-button">Leaderboard</button><button id="menu-button" class="top-button">Menu</button><button id="close-button" class="top-button">×</button></div></header>
   <main id="content"></main><div id="resize-handle" title="Resize arcade"></div>
 </section></div>`;
         document.documentElement.appendChild(host);
@@ -948,7 +948,62 @@ names.forEach((s,i)=>{
  b=document.createElement('button');b.innerHTML=levels[i]+'<kbd>'+keys[i].split('').join(' ')+'</kbd>';b.onclick=()=>{diff=i;refresh()};$('levels').append(b)
 })
 $('offset').value=store('offset')||0;$('offset').oninput=()=>{offset=+$('offset').value;store('offset',offset);refresh()};$('offset').oninput()
+const siteLink=rrRoot.querySelector('a[href*="#rhythm-route"]')
+const openRoute=siteLink.cloneNode(false)
+openRoute.id='openRoute';openRoute.className='go'
+openRoute.style.cssText='display:block;text-align:center;text-decoration:none;border-radius:10px;font-weight:bold'
+openRoute.textContent='Play on Arcade site ↗'
+const notice=document.createElement('p')
+notice.id='audioNotice';notice.setAttribute('role','status')
+$('start').after(notice,openRoute)
+notice.hidden=openRoute.hidden=true
+const startText=$('start').textContent
+function updateLink(){
+ const dest=new URL('../',assetsURL)
+ dest.searchParams.set('rr',''+route+diff+Number(charts===relaxed)+Number(flat)+','+offset)
+ dest.hash='rhythm-route'
+ siteLink.href=openRoute.href=dest.href
+}
+function offerSite(message){
+ updateLink()
+ notice.textContent=message+' Your settings will carry over. Tap Start route on the site.'
+ notice.hidden=openRoute.hidden=false
+ $('start').hidden=mediaDenied; $('start').textContent='Retry audio'
+}
+let mediaDenied=false,permissionRetry=false
+function denied(e){
+ if(e.disposition==='enforce'&&e.effectiveDirective==='media-src'&&e.blockedURI?.startsWith(new URL(assetsURL).origin)){
+  mediaDenied=true
+  if(state==='menu')offerSite('This page blocks Arcade music.')
+ }
+}
+document.addEventListener('securitypolicyviolation',denied)
+function prepareTrack(){
+ updateLink()
+ if(mediaDenied){offerSite('This page blocks Arcade music.');return}
+ if(loaded===route&&!audio.error&&!$('start').hidden)return
+ notice.hidden=openRoute.hidden=true;$('start').hidden=false;$('start').textContent=startText
+ loaded=route;audio.preload='metadata';audio.src=assetsURL+songs[route]
+}
+function failedTrack(error){
+ if(closedRoute||loaded!==route||state==='done')return
+ if(error?.name==='NotAllowedError'&&state==='play'&&!permissionRetry){
+  permissionRetry=true
+  pause();$('detail').textContent='Tap Resume to allow audio playback.';return
+ }
+ if(!audio.error&&error?.name==='AbortError'&&audio.paused===false)return
+ const msg=mediaDenied?'This page blocks Arcade music.':navigator.onLine===false?'Reconnect to play online.':audio.error?.code===2?'The song download stopped.':'This page could not load the song.'
+ if(state==='play'||state==='pause')$('back').click()
+ offerSite(msg)
+}
+audio.onerror=()=>{if(audio.error)failedTrack(audio.error)}
+$('routes').addEventListener('click',prepareTrack)
+$('menu').addEventListener('click',updateLink,true)
+$('menu').addEventListener('click',updateLink)
+$('offset').addEventListener('input',updateLink)
+prepareTrack()
 function start(){
+ if(!openRoute.hidden){loaded=-1;prepareTrack();if(mediaDenied)return}
  clearFlights()
  audio.pause();impacts.length=0;litUntil.fill(0);run++;state='play';down={};active={};times=[];score=combo=peak=hit=miss=perfect=points=0;at=-9;msg=''
  notes=charts[route][diff].map(([t,l,d])=>({t:t/100,l,d:d/100,s:0}))
@@ -958,13 +1013,16 @@ function start(){
  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);press(l)}
  b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>release(l);$('pads').append(b)})
  resize()
- if(loaded!==route){
+ if(loaded!==route||audio.error){
  audio.src=assetsURL+songs[route];loaded=route
 
  }
  audio.currentTime=0;play()
 }
-function play(){let id=run;state='play';$('overlay').hidden=true;audio.play().catch(()=>{if(!closedRoute&&id===run&&state==='play'){pause();$('detail').textContent='Audio blocked or unavailable. Return to Routes and choose Open on Arcade site.'}})}
+function play(){
+ const id=run;state='play';$('overlay').hidden=true
+ audio.play().then(()=>{permissionRetry=false}).catch(error=>{if(!closedRoute&&id===run&&state==='play')failedTrack(error)})
+}
 function panel(done){
  $('overlay').hidden=false;$('resume').hidden=done;$('subtitle').textContent=names[route]+' / '+levels[diff]
  $('title').textContent=done?'Route complete':'Route paused'
@@ -1538,7 +1596,7 @@ function loop(){if(state==='play'){tick(clock());scene(audio.currentTime)}if(!cl
             window.addEventListener('blur',pause);
             document.addEventListener('visibilitychange',hideRoute);
             cleanupGame=()=>{
-                closedRoute=true;run++;cancelAnimationFrame(nextFrame);clearFlights();audio.pause();audio.removeAttribute('src');audio.load();
+                closedRoute=true;audio.onerror=null;document.removeEventListener("securitypolicyviolation",denied);run++;cancelAnimationFrame(nextFrame);clearFlights();audio.pause();audio.removeAttribute('src');audio.load();
                 window.removeEventListener('keydown',intercept,true);window.removeEventListener('keyup',intercept,true);
                 window.removeEventListener('resize',routeResize);window.removeEventListener('blur',pause);
                 document.removeEventListener('visibilitychange',hideRoute);rrHost.remove();

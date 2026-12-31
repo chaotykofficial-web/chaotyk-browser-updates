@@ -229,11 +229,11 @@ A creature cannot revert to an earlier stage or switch to a sibling branch. To e
 ## 045 · Adulthood and later forms
 Each species has a designated maturity milestone. Once a creature reaches adulthood, it meets the breeding age requirement permanently. Any additional stage beyond adulthood, including a secret evolution added in an update, represents an older form. Both the original adult and all later forms remain eligible. The same milestone applies to creatures raised before and after the update. Nesting and cooldown rules still apply.
 
-## 046 · Gradual feeding, growth and duel strength — working choice D
-Players can feed skill points in installments before finding the evolution item. As invested SP increases, the creature grows visibly larger within its current form and may gain incremental duel benefits within that form, subject to 047. Evolution still requires the full SP amount and the correct item. Exact growth and duel bonuses remain open for balancing.
+## 046 · Gradual feeding and growth — duel benefit superseded by 101
+Players can feed skill points in installments before finding the evolution item. As invested SP increases, the creature grows visibly larger within its current form without conferring duel advantages (101). Evolution still requires the full SP amount and the correct item. Exact visual growth remains open for balancing. Earlier proposed duel bonuses are superseded by 101.
 
 ## 047 · Levels and evolution progress
-Each SP fed raises that creature by one level. Evolution requires reaching the applicable level and obtaining the correct item. For example, a level 42 creature needs 8 more levels (normally 8 SP) to reach a level 50 threshold. Level measures progression and cannot by itself rank two creatures by duel strength. The exact relationship between level and duel benefits remains open.
+Each SP fed raises that creature by one level. Evolution requires reaching the applicable level and obtaining the correct item. For example, a level 42 creature needs 8 more levels (normally 8 SP) to reach a level 50 threshold. Level measures progression and cannot by itself rank two creatures by duel strength. Level grants no duel benefits (101).
 
 ## 048 · Level retention through trade
 A traded creature keeps its level and all invested SP. The previous owner receives no SP refund. A level 42 Emberling traded to Becker arrives at level 42 and still needs only 8 levels (normally 8 SP) to reach a level 50 evolution threshold.
@@ -416,7 +416,22 @@ Offer two separately named modes: a friendly competitive duel for fun with no st
 Friendly Duel is the no-wager mode. Oathbound Duel is the mutually agreed virtual-wager mode. Use these names consistently in Nearby menus, confirmations and results.
 
 ## 100 · Mutual minigame selection
-Both players must agree on the specific minigame before a Friendly Duel or Oathbound Duel starts. Allow either party to propose a game and the other to accept or propose an alternative. Do not force a randomly selected game. Target approximately three distinct minigames at launch; the exact games and mechanics will be chosen during minigame design. Any Oathbound terms must be accepted before play starts.
+Both players must agree on the specific minigame before a Friendly Duel or Oathbound Duel starts. Allow either party to propose a game and the other to accept or propose an alternative. Do not force a randomly selected game. The three launch minigames are confirmed in 104. Any Oathbound terms must be accepted before play starts.
+
+## 101 · Cosmetic creature avatars in duels
+Each player chooses an owned creature to appear as their avatar in the minigame. The choice is purely cosmetic. No gameplay advantage from species, element, level, evolution, rarity, AlterBorn status or other creature traits. Apply this consistently to Friendly Duels and Oathbound Duels. Scores reflect the player’s performance under equal minigame rules. This supersedes the earlier proposed creature-specific duel benefits in 046–047 and initial brainstorming. Creature-specific visual presentation may be refined during asset production. A separate future mode with creature abilities remains an unapproved possibility, not part of launch scope.
+
+## 102 · Interrupted duels and wager recovery
+Attempt to reconnect when the nearby connection drops during a duel. Resume if the match can safely continue. If reconnecting fails and no clear winner was established before the drop, treat the match as if it never happened: cancel it, return both Oathbound wagers to their original owners and unlock committed resources. Do not record a win or loss. If a valid winner had already been established, preserve and recover the agreed result rather than canceling it. Design persistent result and settlement state so a dropped connection or app restart cannot inadvertently lose or duplicate wagers. Recovery timing remains open; ties follow 103.
+
+## 103 · Draws and consensual rematches
+If a completed minigame ends in identical scores, declare a draw. Return each Oathbound wager to its original owner, with no prize transfer. Offer Play Again with Same Wager. If both players accept, start a fresh round of the same minigame with the same agreed wagers, revalidating and locking the offered resources under 097. If either declines, finish the session without an additional match or wager. A draw is a completed result, distinct from a canceled match.
+
+## 104 · Three launch minigames
+Reversi, chess and a classic Yahtzee-style five-dice scorecard game are the three launch minigames. Adapt existing Chaotyk Arcade game logic where practical for direct nearby multiplayer, with original Shiftborn-themed boards, pieces, dice and scorecards and cosmetic creature avatars (101). Retain the familiar game rules, without Arcade-specific power-ups or creature advantages. Reversi randomly assigns black and white with equal probability. In chess, the two players play against one another. In the dice game, compare final scores; the higher score wins. Apply the appropriate win/draw rules for each game and the agreed Friendly or Oathbound mode, including 102–103. Individual presentation, turn synchronization, and transport reliability will be tested during implementation. GigaGems and other Arcade games are potential future additions, not part of the three confirmed launch games.
+
+## 105 · One-time welcome box
+When a new player creates a profile, grant one free welcome box to open. It guarantees one randomly selected base-form creature from the current Common creature pool, with no item or SP outcome. Every eligible creature is already obtainable through ordinary play. No starter-exclusive advantage and no wild AlterBorn chance. Choose the specific draw weights during loot balancing. Opening the welcome box follows the ordinary opening and first-discovery presentation. As a non-Collection Mode box, it does not affect hidden bad-luck counters (027). Persist the one-time grant in the save so continuing or restoring an existing profile does not trigger another welcome box.
 
 ## Foundational gameplay and architecture · Recovered from the earlier design discussion
 Shiftborn is an offline-first Android collection and social game. Normal gameplay must work without internet access. Store saves and inventories locally on each player's phone. Support exporting a complete save file to phone storage and importing it to recover progress. No central server, online account or cloud backup is required. APK updates must preserve saves, including when save format changes need migration.
@@ -443,12 +458,12 @@ Earlier user idea: a creature appears at a designated break-room event, nearby p
 ## Proposed technical milestone · Creature animation proof of concept
 Before scaling creature artwork and animation production, prototype one complete creature family from baby through adulthood, including standard and AlterBorn appearances, idle and feeding animations, touch reactions, individual environment, evolution sequence and simple shared Sanctuary behavior. Evaluate layered artwork and sprite sheets on a real Android device for visual consistency, performance and production effort. Complex interspecies interactions are optional experiments, not release requirements. Animation quality and production feasibility remain unverified; this milestone is an assistant-proposed approach, not a confirmed implementation commitment.
 
-## Session handoff · Resume at question 101
+## Session handoff · Resume at question 106
 Question 080 is deferred as IDEA-001, not a confirmed gameplay feature.
 Continue the design interview one question at a time. Keep remaining questions focused on essential requirements, architecture and core gameplay. Defer fine visual and interaction details until playable testing. Keep tentative numbers separate from confirmed choices. The following early gameplay concepts came from the conversation and still need detailed design.
 
 - Collection Mode. Players opt in and put their phones away. Use the station property geofence, background GPS and hidden pickup circles that appear throughout the day. Automatically collect boxes on entry. Never show players a live spawn map. Use steps or distance walked to award fallback drops when indoor GPS misses pickups. Work out how to prevent double counting. Earn 1 SP per eligible hour and show the shift haul afterward.
-- Duels. Two players agree on stakes such as SP, items or creatures before playing. Each selects a creature for a skill-based minigame. Creature advantages should leave room for a skilled player with a weaker creature to win. Compare scores and award the agreed prize. Rules for ties and interruptions remain open.
+- Duels. Two players agree on stakes such as SP, items or creatures before playing. Each selects a creature for a skill-based minigame. The original creature advantage proposal has been superseded by 101: selected creatures are cosmetic avatars and confer no gameplay advantage. Compare scores and award the agreed prize. See 102 for interrupted matches and 103 for draws.
 - Art. Recheck the approved Shiftborn logo, both supplied Chaotyk images and the interface concept art before implementation. A written description alone does not preserve the original assets.
 
 ## Proposed build checks
@@ -493,3 +508,13 @@ Verify nesting and other ongoing actions protect committed creatures and resourc
 Verify that friendly duels never transfer stakes, wagered duels require both players to agree to their terms, and neither mode supports real-money wagers.
 
 Verify that a duel cannot start until both players agree to the same minigame and any applicable wagers.
+
+Verify that differing creature selections, including level, evolution and AlterBorn variations, change only cosmetic presentation and never affect scoring, timing, lives or other gameplay mechanics.
+
+Verify reconnection attempts and cancellation of unresolved duels with full wager return, and recovery of an already established result without double settlement.
+
+Verify identical scores declare a draw, both original stakes are returned, and only mutual rematch acceptance starts a new round with the same validated wagers.
+
+Verify all three launch minigames run over a direct nearby connection with matching game state, correct scoring or win/draw rules, random Reversi color assignment and cosmetic-only avatars.
+
+Verify each newly created profile receives one welcome box with a guaranteed eligible Common-pool creature, no hidden counter change, ordinary Codex discovery, and no repeated grant on reopening or restoring that profile.

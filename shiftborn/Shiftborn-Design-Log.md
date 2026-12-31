@@ -371,6 +371,23 @@ No gameplay capacity limit for items, rings or unopened boxes. Stack identical i
 ## 085 · Automatic item organization
 Automatically categorize, sort and stack items with quantity counters. Use tabs for Unopened Boxes, Evolution Materials, Elemental Rings and Miscellaneous Items. No manual slot arrangement is required. Keep box rarity and size distinctions and preserve internal identities and counter eligibility of individual boxes even when displayed as a stack (026–029).
 
+## 086 · Automatic Collection Mode
+After initial opt-in and granting necessary location/background permissions, automatically begin collection when the phone enters the station geofence and stop collection when it exits. No manual start or stop is required for a normal shift. Players can disable automatic collection. Handle uncertain boundary readings, unavailable permissions and indoor GPS loss without silently counting unreliable locations as confirmed exits; precise tolerances and recovery behavior remain for the collection design. The goal is to avoid missing a shift because the player forgot to open the app or press Start.
+
+## 087 · Time-based SP and activity-based collection
+All eligible time inside the geofence accumulates toward SP at one point per hour, regardless of job assignment, stationary work, breaks or other activity. Stationary players receive occasional boxes based on elapsed time. Movement inside the geofence increases the box collection rate through hidden GPS pickup zones and/or step or distance-based opportunities. Active players should collect noticeably more boxes than stationary players over comparable shifts, but movement is never a prerequisite for progression. Preserve background collection and hidden spawns. See 088 for independent reward triggers. Exact thresholds and balance targets remain open.
+
+## 088 · Indoor GPS fallback and independent box triggers
+Enter automatic Collection Mode on a GPS fix confirming entry into the geofence. Stop on the first GPS fix accepted as outside the geofence. Once inside, collection and SP time continue during poor or missing indoor GPS reception. A good GPS fix entering an active hidden pickup circle can collect its box. Independently, reaching a step threshold can generate a random box, and passing an elapsed-time threshold can generate a random box. Both threshold triggers may happen at the same time and both award a box. Illustrative thresholds are 250 steps and 40 minutes; calibrate actual values during testing. Time and step triggers continue even when GPS is accurate. Each collected/generated box follows the ordinary rarity and size rolls. Accurate GPS provides additional pickup opportunities. Do not display live spawn locations to players. Exact GPS acceptance criteria, boundary jitter and spawn rules remain for implementation and testing.
+
+## 089 · Independent offline box spawns
+Each player's phone generates its own randomized hidden pickup map locally within the configured geofence. No shared live spawn map, global collection limit, server coordination or connection to other players is required. Players in the same location have independent opportunities and never compete for another player's boxes. Time/step rewards and rarity/size rolls are also local. This choice maintains the offline-first architecture.
+
+## 090 · Developer geofence recorder and named locations
+The developer menu is hidden behind Settings → About → tap the version number five times → password prompt. Only people designated as developers by Chaotyk should know the password. The menu supports adding and adjusting geofences. For a new location, enter a name, select Record, walk the full property perimeter while GPS records the path, then finish recording and export the location file. The named polygon and recorded coordinates are the basis for the exported geofence. Developers can send exports to Chaotyk, who supplies them for incorporation into the official app through an APK update. Every updated installation recognizes all included named locations offline, and players can collect at any recognized location. A developer's exported recording does not automatically change other players' installed geofences.
+
+On entering a recognized geofence, show a local Android notification acknowledging the location by name, such as “Welcome to Cardboard Kingdom.” Also acknowledge entry within the app if open. Use a device-local notification, without an internet push service. Actual location names, polygon validation, recording accuracy and edit/export format remain for implementation. The password is a menu access barrier, not robust protection against APK reverse engineering. Do not publish the plaintext password in the public repository; official location distribution remains controlled through app updates.
+
 ## Foundational gameplay and architecture · Recovered from the earlier design discussion
 Shiftborn is an offline-first Android collection and social game. Normal gameplay must work without internet access. Store saves and inventories locally on each player's phone. Support exporting a complete save file to phone storage and importing it to recover progress. No central server, online account or cloud backup is required. APK updates must preserve saves, including when save format changes need migration.
 
@@ -396,9 +413,9 @@ Earlier user idea: a creature appears at a designated break-room event, nearby p
 ## Proposed technical milestone · Creature animation proof of concept
 Before scaling creature artwork and animation production, prototype one complete creature family from baby through adulthood, including standard and AlterBorn appearances, idle and feeding animations, touch reactions, individual environment, evolution sequence and simple shared Sanctuary behavior. Evaluate layered artwork and sprite sheets on a real Android device for visual consistency, performance and production effort. Complex interspecies interactions are optional experiments, not release requirements. Animation quality and production feasibility remain unverified; this milestone is an assistant-proposed approach, not a confirmed implementation commitment.
 
-## Session handoff · Resume at question 086
+## Session handoff · Resume at question 091
 Question 080 is deferred as IDEA-001, not a confirmed gameplay feature.
-Continue the design interview one question at a time. Keep tentative numbers separate from confirmed choices. The following early gameplay concepts came from the conversation and still need detailed design.
+Continue the design interview one question at a time. Keep remaining questions focused on essential requirements, architecture and core gameplay. Defer fine visual and interaction details until playable testing. Keep tentative numbers separate from confirmed choices. The following early gameplay concepts came from the conversation and still need detailed design.
 
 - Collection Mode. Players opt in and put their phones away. Use the station property geofence, background GPS and hidden pickup circles that appear throughout the day. Automatically collect boxes on entry. Never show players a live spawn map. Use steps or distance walked to award fallback drops when indoor GPS misses pickups. Work out how to prevent double counting. Earn 1 SP per eligible hour and show the shift haul afterward.
 - Duels. Two players agree on stakes such as SP, items or creatures before playing. Each selects a creature for a skill-based minigame. Creature advantages should leave room for a skilled player with a weaker creature to win. Compare scores and award the agreed prize. Rules for ties and interruptions remain open.
@@ -418,3 +435,13 @@ Verify that the shared Sanctuary shows all active creatures, individual environm
 Verify the permanent ten-creature Sanctuary limit, absence of randomized personality traits and paid gameplay advantages, and item stacks without gameplay capacity limits.
 
 Verify automatic item categories, sorting and stacking while preserving individual box opening rules. Verify gameplay with no internet, local save export/import, progress-preserving updates and reliable nearby-player trading and duels. Detailed collection and multiplayer tests will be expanded after their design phases.
+
+Verify opt-in automatic collection across geofence entry and exit, including background operation and interrupted or uncertain location signals.
+
+Verify that equal eligible time earns equal time-based SP for stationary and moving players, stationary players can collect boxes, and movement increases expected box rewards without requiring active phone interaction.
+
+Verify poor indoor GPS does not halt time/step progression after entry; a valid outside fix ends collection; simultaneous step and time milestones each award a separately rolled box; GPS circle pickups also work while thresholds continue.
+
+Verify that two disconnected phones at the same station can independently generate and collect their own hidden spawns without internet access or affecting each other.
+
+Verify the five-tap developer menu and password gate, named perimeter recording and export, inclusion of a new location through an update, and local entry acknowledgement for each supported geofence without internet.

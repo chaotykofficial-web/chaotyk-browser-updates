@@ -403,6 +403,21 @@ On first launch, create a local player profile with a chosen username, customiza
 ## 095 · Opt-in nearby discovery and direct sessions
 Players deliberately open the Nearby menu to become discoverable. Both players open the menu, discover compatible devices locally, and one selects the other to request a connection. The receiving player must accept before either can trade, breed or duel. Close the connection when the players finish. Use direct Bluetooth or local Wi-Fi based on which proves easiest and most reliable during prototyping. No internet or server is required. Show usernames in the UI and use hidden IDs internally. Cooperative boss raids remain a deferred idea (IDEA-003), with their group connection and encounter design undecided.
 
+## 096 · Cooperative breeding continues offline
+During an accepted Nearby cooperative breeding agreement, both phones persist the agreed parents, costs, nesting start and shared AlterBorn outcome (014–015). Each phone independently handles the 24-hour nesting period after disconnecting. At the end, each player receives their twin without needing to reconnect or use internet. Parent cooldown starts after birth according to the existing breeding rules. Ensure reliable agreement persistence and avoid accidental duplicate completion; details of interrupted transaction recovery remain for multiplayer implementation.
+
+## 097 · Lock resources during ongoing actions
+When a creature or resource is committed to an ongoing action, lock that affected creature, item or SP amount against conflicting actions until completion or a valid cancellation/recovery. Nesting parents cannot be traded, adopted, evolved, fed, bred again or used in duels until the offspring are born. Players can still inspect locked creatures. Apply the same principle to resources committed in trades, duels and other transactions. Unrelated creatures and inventory remain usable. Persist locks and transaction state across interruptions so incomplete actions cannot accidentally spend or transfer assets twice. Exact interrupted transaction recovery mechanics remain open.
+
+## 098 · Two duel modes
+Offer two separately named modes: a friendly competitive duel for fun with no stakes, and a for-keeps duel with mutually agreed virtual wagers of SP, items and/or creatures. Apply existing confirmation and resource-locking rules to wagers. No real-money wagers or purchases. Both modes use skill-based minigames. See 099 for the approved mode names.
+
+## 099 · Duel mode names
+Friendly Duel is the no-wager mode. Oathbound Duel is the mutually agreed virtual-wager mode. Use these names consistently in Nearby menus, confirmations and results.
+
+## 100 · Mutual minigame selection
+Both players must agree on the specific minigame before a Friendly Duel or Oathbound Duel starts. Allow either party to propose a game and the other to accept or propose an alternative. Do not force a randomly selected game. Target approximately three distinct minigames at launch; the exact games and mechanics will be chosen during minigame design. Any Oathbound terms must be accepted before play starts.
+
 ## Foundational gameplay and architecture · Recovered from the earlier design discussion
 Shiftborn is an offline-first Android collection and social game. Normal gameplay must work without internet access. Store saves and inventories locally on each player's phone. Support exporting a complete save file to phone storage and importing it to recover progress. No central server, online account or cloud backup is required. APK updates must preserve saves, including when save format changes need migration.
 
@@ -428,7 +443,7 @@ Earlier user idea: a creature appears at a designated break-room event, nearby p
 ## Proposed technical milestone · Creature animation proof of concept
 Before scaling creature artwork and animation production, prototype one complete creature family from baby through adulthood, including standard and AlterBorn appearances, idle and feeding animations, touch reactions, individual environment, evolution sequence and simple shared Sanctuary behavior. Evaluate layered artwork and sprite sheets on a real Android device for visual consistency, performance and production effort. Complex interspecies interactions are optional experiments, not release requirements. Animation quality and production feasibility remain unverified; this milestone is an assistant-proposed approach, not a confirmed implementation commitment.
 
-## Session handoff · Resume at question 096
+## Session handoff · Resume at question 101
 Question 080 is deferred as IDEA-001, not a confirmed gameplay feature.
 Continue the design interview one question at a time. Keep remaining questions focused on essential requirements, architecture and core gameplay. Defer fine visual and interaction details until playable testing. Keep tentative numbers separate from confirmed choices. The following early gameplay concepts came from the conversation and still need detailed design.
 
@@ -470,3 +485,11 @@ Verify collection continues without lost or duplicate rewards during box opening
 Verify independently created offline profiles with identical chosen names obtain distinct IDs, and export/import preserves the same profile identity and progress.
 
 Verify that only Nearby participants are discoverable, an accepted request opens an offline session, closing it ends discoverability/connection, and no player ID appears outside the own-profile Settings display.
+
+Verify both phones can complete a cooperative nesting agreement independently after disconnecting, produce matching variant outcomes with separate twins, and apply each parent’s cooldown without requiring internet or a second connection.
+
+Verify nesting and other ongoing actions protect committed creatures and resources from conflicting actions, leave unrelated assets usable, survive restarts, and unlock on completion or valid recovery.
+
+Verify that friendly duels never transfer stakes, wagered duels require both players to agree to their terms, and neither mode supports real-money wagers.
+
+Verify that a duel cannot start until both players agree to the same minigame and any applicable wagers.

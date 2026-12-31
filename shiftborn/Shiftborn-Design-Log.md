@@ -433,6 +433,31 @@ Reversi, chess and a classic Yahtzee-style five-dice scorecard game are the thre
 ## 105 · One-time welcome box
 When a new player creates a profile, grant one free welcome box to open. It guarantees one randomly selected base-form creature from the current Common creature pool, with no item or SP outcome. Every eligible creature is already obtainable through ordinary play. No starter-exclusive advantage and no wild AlterBorn chance. Choose the specific draw weights during loot balancing. Opening the welcome box follows the ordinary opening and first-discovery presentation. As a non-Collection Mode box, it does not affect hidden bad-luck counters (027). Persist the one-time grant in the save so continuing or restoring an existing profile does not trigger another welcome box.
 
+## 106 · Complete save replacement and device migration
+Importing a valid save replaces the complete local profile and progress after an explicit confirmation warning. Do not merge two profiles or inventories. The imported snapshot preserves the original player identity, creature IDs, ancestry, inventory, discoveries, progression, timers, locks and other relevant game state so a profile can move to another phone without online accounts. Validate version compatibility and data integrity before replacing any existing save, and leave the existing save intact if import fails. Export/import details remain for implementation.
+
+## 107 · Offline home activities
+Training Grounds lets players practice the three launch minigames against the computer, with a chosen cosmetic creature avatar. Practice grants no SP, items, boxes or other gameplay rewards. Players can also pet, poke and play with Sanctuary companions to elicit small creature-specific reactions; detailed animations remain subject to the asset feasibility milestone.
+
+Creature expeditions provide an occasional home activity: send a creature to explore, wait at least 30 minutes, then it can return with a box. The two-hour expedition uses the 50% Common, 40% Uncommon and 10% Rare pool; 108 defines all three slots. Never roll Epic or Legendary for expedition boxes. Keep superior box rarities available through geofence Collection Mode and its hidden bonus-box rules. Expedition boxes do not advance or reset hidden protection counters (027). See 108 for slots, durations, creature eligibility and guaranteed reward tier. Theme, repeat limits and size rules remain open. Expeditions persist locally and require no internet.
+
+## 108 · Three expedition slots
+Each player has three concurrent expedition slots, each accepting one distinct creature from their active Sanctuary party. The slots have fixed independent countdowns and a guaranteed box on successful completion:
+
+| Slot duration | Common | Uncommon | Rare |
+|---|---:|---:|---:|
+| 30 minutes | 100% | 0% | 0% |
+| 2 hours | 50% | 40% | 10% |
+| 5 hours | 0% | 0% | 100% |
+
+The final middle duration is two hours (superseding the initial one-hour suggestion). Show a countdown on each occupied slot. Allow all three to run concurrently, while locking each dispatched creature against conflicting actions until its return (097). Expedition rewards are earned locally, never Epic or Legendary, and have no effect on hidden protection counters. See 109 for repeatability and claim flow. Exact box size rules remain open.
+
+## 109 · Repeatable and independent expeditions
+After a slot finishes, the player manually claims its box and may immediately dispatch an eligible creature on that slot again. No daily limit or additional imposed cooldown beyond the three fixed timers. No automatic repeat or expedition notification. The expedition system runs independently of geofence collection, SP accrual and step/time/spawn counters; its duration and rewards do not change those systems, and expedition box openings never affect hidden protection counters. It works offline regardless of geofence status. Preserve intended creature locks and ordinary inventory/discovery effects of the earned boxes. Expeditions grant no additional gameplay bonuses outside their box rewards.
+
+## 110 · APK update workflow
+Reuse the established Chaotyk Android APK updater approach for Shiftborn, with its own package identity, release files and update feed in the existing public repository. Check for updates when an internet connection is available, show the advertised version and changelog, and ask the player to install. Keep normal gameplay fully available offline, including if checks fail or the player declines. Preserve local profile, saved progress, persistent counters and pending activities across supported updates. Keep a stable package identity and signing certificate, validate downloads and version progression, and test save compatibility/migration before releases. Do not publish signing keys or passwords. New locations, content and balance changes can be delivered in versioned app updates.
+
 ## Foundational gameplay and architecture · Recovered from the earlier design discussion
 Shiftborn is an offline-first Android collection and social game. Normal gameplay must work without internet access. Store saves and inventories locally on each player's phone. Support exporting a complete save file to phone storage and importing it to recover progress. No central server, online account or cloud backup is required. APK updates must preserve saves, including when save format changes need migration.
 
@@ -458,7 +483,7 @@ Earlier user idea: a creature appears at a designated break-room event, nearby p
 ## Proposed technical milestone · Creature animation proof of concept
 Before scaling creature artwork and animation production, prototype one complete creature family from baby through adulthood, including standard and AlterBorn appearances, idle and feeding animations, touch reactions, individual environment, evolution sequence and simple shared Sanctuary behavior. Evaluate layered artwork and sprite sheets on a real Android device for visual consistency, performance and production effort. Complex interspecies interactions are optional experiments, not release requirements. Animation quality and production feasibility remain unverified; this milestone is an assistant-proposed approach, not a confirmed implementation commitment.
 
-## Session handoff · Resume at question 106
+## Session handoff · Resume at question 111
 Question 080 is deferred as IDEA-001, not a confirmed gameplay feature.
 Continue the design interview one question at a time. Keep remaining questions focused on essential requirements, architecture and core gameplay. Defer fine visual and interaction details until playable testing. Keep tentative numbers separate from confirmed choices. The following early gameplay concepts came from the conversation and still need detailed design.
 
@@ -518,3 +543,13 @@ Verify identical scores declare a draw, both original stakes are returned, and o
 Verify all three launch minigames run over a direct nearby connection with matching game state, correct scoring or win/draw rules, random Reversi color assignment and cosmetic-only avatars.
 
 Verify each newly created profile receives one welcome box with a guaranteed eligible Common-pool creature, no hidden counter change, ordinary Codex discovery, and no repeated grant on reopening or restoring that profile.
+
+Verify full offline save migration and restore, deliberate replacement confirmation, retained identity and progress, and safe failure with invalid or incompatible data.
+
+Verify offline practice awards no progression, creature interactions are cosmetic, and expedition-generated boxes are capped at Rare with their separate 50/40/10 pool, minimum duration and no hidden counter impact.
+
+Verify the three independent 30-minute, two-hour and five-hour slots, concurrent operation with distinct active Sanctuary creatures, countdown persistence, correct guaranteed box rarity distributions, and expedition locks.
+
+Verify each completed expedition requires a manual claim and new dispatch, can repeat immediately, and does not modify geofence collection progress or hidden protection counters.
+
+Verify independent update metadata and APK install flow, continued offline operation with unavailable or declined updates, and save preservation across version changes.

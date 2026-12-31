@@ -388,6 +388,21 @@ The developer menu is hidden behind Settings → About → tap the version numbe
 
 On entering a recognized geofence, show a local Android notification acknowledging the location by name, such as “Welcome to Cardboard Kingdom.” Also acknowledge entry within the app if open. Use a device-local notification, without an internet push service. Actual location names, polygon validation, recording accuracy and edit/export format remain for implementation. The password is a menu access barrier, not robust protection against APK reverse engineering. Do not publish the plaintext password in the public repository; official location distribution remains controlled through app updates.
 
+## 091 · Carry partial collection progress across visits
+Persist the remainder of eligible time toward the next SP, steps toward the next step-based box, and eligible elapsed time toward the next time-based box in the local save. On geofence exit, pause these counters; on a later eligible visit, resume with their previous values. Outside time and steps must not advance them. Preserve them across app restarts, supported updates and save export/import. Each threshold awards its reward once and subtracts the amount consumed, preserving any remainder. This is the preferred rule unless an actual implementation obstacle requires reconsideration.
+
+## 092 · Entry and exit notifications only
+The only routine game notifications that pop up are geofence entry and exit. Entry acknowledges the recognized location by name and confirms that collection has started. Exit uses adventure-themed language and summarizes the skill points earned and boxes collected during that visit, e.g., “Adventure complete! You earned 8 SP and collected 17 boxes inside Cardboard Kingdom. Great job!” Exact wording remains a presentation detail. Individual box pickups, rarity rolls, and SP milestones never produce notifications or interruptions. No live treasure-map alerts. Use local notifications without internet. If Android requires an ongoing collection service notification, keep that required status indicator quiet and distinct from the two game alerts.
+
+## 093 · Gameplay during Collection Mode
+Players can open collected boxes, manage and raise creatures, trade and duel while Collection Mode remains active. Collection counters and eligible GPS pickups continue independently in the background or foreground. Opening the game or entering a nearby multiplayer transaction does not pause collection. Keep gameplay optional and preserve the silent pickup and geofence-exit rules.
+
+## 094 · Local player identity
+On first launch, create a local player profile with a chosen username, customizable avatar and a unique automatically generated player ID. Use the username and ID together to distinguish players, even when usernames match. Generate an ID with enough random entropy that accidental collisions are negligible without a server or registration; a 128-bit random identifier or equivalent is a suitable implementation choice. Keep the ID stable for the lifetime of that profile. Preserve identity, avatar and progress in exported/imported saves, and use the profile to identify nearby players and ownership/ancestry records. Show only the username in outward-facing interfaces, including Nearby, trades, duels and ancestry. Keep the full player ID in the local save and internal game records. Display it only in small text at the bottom of Settings → Profile so a player can deliberately check or compare their ID. Username editing rules and handling deliberately duplicated save identities remain open.
+
+## 095 · Opt-in nearby discovery and direct sessions
+Players deliberately open the Nearby menu to become discoverable. Both players open the menu, discover compatible devices locally, and one selects the other to request a connection. The receiving player must accept before either can trade, breed or duel. Close the connection when the players finish. Use direct Bluetooth or local Wi-Fi based on which proves easiest and most reliable during prototyping. No internet or server is required. Show usernames in the UI and use hidden IDs internally. Cooperative boss raids remain a deferred idea (IDEA-003), with their group connection and encounter design undecided.
+
 ## Foundational gameplay and architecture · Recovered from the earlier design discussion
 Shiftborn is an offline-first Android collection and social game. Normal gameplay must work without internet access. Store saves and inventories locally on each player's phone. Support exporting a complete save file to phone storage and importing it to recover progress. No central server, online account or cloud backup is required. APK updates must preserve saves, including when save format changes need migration.
 
@@ -413,7 +428,7 @@ Earlier user idea: a creature appears at a designated break-room event, nearby p
 ## Proposed technical milestone · Creature animation proof of concept
 Before scaling creature artwork and animation production, prototype one complete creature family from baby through adulthood, including standard and AlterBorn appearances, idle and feeding animations, touch reactions, individual environment, evolution sequence and simple shared Sanctuary behavior. Evaluate layered artwork and sprite sheets on a real Android device for visual consistency, performance and production effort. Complex interspecies interactions are optional experiments, not release requirements. Animation quality and production feasibility remain unverified; this milestone is an assistant-proposed approach, not a confirmed implementation commitment.
 
-## Session handoff · Resume at question 091
+## Session handoff · Resume at question 096
 Question 080 is deferred as IDEA-001, not a confirmed gameplay feature.
 Continue the design interview one question at a time. Keep remaining questions focused on essential requirements, architecture and core gameplay. Defer fine visual and interaction details until playable testing. Keep tentative numbers separate from confirmed choices. The following early gameplay concepts came from the conversation and still need detailed design.
 
@@ -445,3 +460,13 @@ Verify poor indoor GPS does not halt time/step progression after entry; a valid 
 Verify that two disconnected phones at the same station can independently generate and collect their own hidden spawns without internet access or affecting each other.
 
 Verify the five-tap developer menu and password gate, named perimeter recording and export, inclusion of a new location through an update, and local entry acknowledgement for each supported geofence without internet.
+
+Verify partial SP, step and time progress persists across exit, reentry, app restart and backup recovery without accumulating outside the geofence or double-awarding rewards.
+
+Verify only geofence entry and exit generate game alerts, with location name and accurate exit totals; individual collection events remain silent.
+
+Verify collection continues without lost or duplicate rewards during box openings, creature management and nearby gameplay.
+
+Verify independently created offline profiles with identical chosen names obtain distinct IDs, and export/import preserves the same profile identity and progress.
+
+Verify that only Nearby participants are discoverable, an accepted request opens an offline session, closing it ends discoverability/connection, and no player ID appears outside the own-profile Settings display.
